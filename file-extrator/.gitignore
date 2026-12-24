@@ -1,0 +1,23 @@
+# Build outputs & APKs
+build/
+app/build/
+*.apk
+*.aab
+*.ap_
+*.dex
+*.class
+
+# Gradle & IDE caches
+.gradle/
+.idea/
+*.iml
+local.properties
+captures/
+.cxx/
+.externalNativeBuild/
+
+# Agent / local logs & temp files
+.agent_logs/
+*.log
+*.tmp
+.DS_Store

@@ -1,0 +1,20 @@
+{
+  "manifest_version": 2,
+  "name": "KeepAlive Network & OAuth Inspector",
+  "version": "1.0.0",
+  "description": "Streams live HTTP/XHR/Fetch/WS request telemetry and detects Google OAuth login domains.",
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "inspector@keepalive.app"
+    }
+  },
+  "permissions": [
+    "webRequest",
+    "nativeMessaging",
+    "nativeMessagingFromContent",
+    "<all_urls>"
+  ],
+  "background": {
+    "scripts": ["background.js"]
+  }
+}

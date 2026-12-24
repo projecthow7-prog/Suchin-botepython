@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">KeepAlive Browser &amp; Extractor</string>
+    <string name="notif_channel_browser_name">Persistent Browser Session</string>
+    <string name="notif_channel_browser_desc">Keeps pinned GeckoView browser sessions alive in the background.</string>
+    <string name="notif_channel_extractor_name">Document Extractor Watcher</string>
+    <string name="notif_channel_extractor_desc">Monitors configured input folders and converts documents to UTF-8 text.</string>
+    <string name="action_pause">Pause</string>
+    <string name="action_resume">Resume</string>
+    <string name="action_stop">Stop</string>
+</resources>
