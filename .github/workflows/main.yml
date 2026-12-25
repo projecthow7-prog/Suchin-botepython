@@ -19,11 +19,6 @@ on:
 permissions:
   contents: write
 
-env:
-  # Agar gradlew repo root mein hai toh "." rakhein;
-  # agar "file-extrator" subfolder ke andar hai toh "file-extrator" likhein.
-  PROJECT_DIR: .
-
 jobs:
   build-apk:
     runs-on: ubuntu-latest
@@ -38,21 +33,41 @@ jobs:
           distribution: temurin
           java-version: "21"
 
-      - name: Set up Gradle cache
+      - name: Set up Gradle 8.10.2 & cache
         uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: "8.10.2"
 
-      - name: Make gradlew executable
-        working-directory: ${{ env.PROJECT_DIR }}
-        run: chmod +x ./gradlew
+      - name: Detect Android project directory
+        run: |
+          GRADLEW_PATH=$(find . -maxdepth 3 -name "gradlew" -print -quit)
+          if [ -n "$GRADLEW_PATH" ]; then
+            DIR=$(dirname "$GRADLEW_PATH")
+            chmod +x "$GRADLEW_PATH"
+            echo "PROJECT_DIR=$DIR" >> "$GITHUB_ENV"
+            echo "GRADLE_CMD=./gradlew" >> "$GITHUB_ENV"
+            echo "Found gradlew in: $DIR"
+          else
+            SETTINGS_PATH=$(find . -maxdepth 3 \( -name "settings.gradle.kts" -o -name "settings.gradle" \) -print -quit)
+            if [ -z "$SETTINGS_PATH" ]; then
+              echo "ERROR: Android project (gradlew / settings.gradle.kts) repo mein nahi mila!"
+              ls -la
+              exit 1
+            fi
+            DIR=$(dirname "$SETTINGS_PATH")
+            echo "PROJECT_DIR=$DIR" >> "$GITHUB_ENV"
+            echo "GRADLE_CMD=gradle" >> "$GITHUB_ENV"
+            echo "gradlew not in repo; using system gradle in: $DIR"
+          fi
 
       - name: Run unit tests (optional)
         if: ${{ inputs.run_tests == true }}
         working-directory: ${{ env.PROJECT_DIR }}
-        run: ./gradlew :app:testDebugUnitTest --no-daemon
+        run: ${{ env.GRADLE_CMD }} :app:testDebugUnitTest --no-daemon
 
       - name: Build Debug APK (arm64-v8a)
         working-directory: ${{ env.PROJECT_DIR }}
-        run: ./gradlew :app:assembleDebug --no-daemon
+        run: ${{ env.GRADLE_CMD }} :app:assembleDebug --no-daemon
 
       - name: Check built APK size
         working-directory: ${{ env.PROJECT_DIR }}
